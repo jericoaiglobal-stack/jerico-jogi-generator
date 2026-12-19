@@ -62,6 +62,15 @@
     tabs.addEventListener('click', function (e) { if (e.target.dataset.id) { current = e.target.dataset.id; render(); } });
     document.getElementById('dl').addEventListener('click', download);
     document.getElementById('pdf').addEventListener('click', function () { window.print(); });
+    var eb = document.createElement('button'); eb.type = 'button'; eb.id = 'embed'; eb.textContent = 'Beágyazható link másolása';
+    document.getElementById('pdf').insertAdjacentElement('afterend', eb);
+    eb.addEventListener('click', function () {
+      var h = btoa(unescape(encodeURIComponent(JSON.stringify(data())))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      var url = new URL('embed.html?doc=' + current, location.href).href + '#' + h;
+      var done = function () { eb.textContent = 'Link kimásolva ✓'; setTimeout(function () { eb.textContent = 'Beágyazható link másolása'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Beágyazható link:', url); });
+      else window.prompt('Beágyazható link:', url);
+    });
     Promise.all(DOCS.map(function (d) { return fetch(BASE + d.id + '.md').then(function (r) { return r.text(); }).then(function (t) { texts[d.id] = t; }); }))
       .then(function () { buildForm(); render(); })
       .catch(function () { document.getElementById('preview').textContent = 'A sablonok betöltése nem sikerült.'; });
