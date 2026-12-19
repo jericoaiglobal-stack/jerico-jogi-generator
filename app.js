@@ -1,0 +1,70 @@
+(function () {
+  'use strict';
+  var BASE = 'https://raw.githubusercontent.com/jericoaiglobal-stack/jerico-jogi-generator/main/templates/hu/';
+  var DOCS = [
+    { id: 'aszf', title: 'ÁSZF' },
+    { id: 'adatkezeles', title: 'Adatkezelési tájékoztató' },
+    { id: 'suti', title: 'Süti-tájékoztató' },
+    { id: 'elallas', title: 'Elállási nyilatkozat' },
+    { id: 'impresszum', title: 'Impresszum' }
+  ];
+  var LABELS = {
+    cegnev: 'Cégnév', szekhely: 'Székhely', cegjegyzekszam: 'Cégjegyzékszám / nyilv. szám',
+    adoszam: 'Adószám', email: 'E-mail', telefon: 'Telefon', webshop_url: 'Webshop címe',
+    tarhely_neve: 'Tárhelyszolgáltató neve', tarhely_cime: 'Tárhelyszolgáltató címe',
+    tarhely_email: 'Tárhelyszolgáltató e-mail', hataly_kezdete: 'Hatály kezdete',
+    afa_szoveg: 'ÁFA szöveg (pl. „bruttó, az ÁFÁ-t tartalmazzák”)', fizetesi_modok: 'Fizetési módok',
+    szallitasi_modok: 'Szállítási módok', szallitasi_ido: 'Szállítási idő', panasz_elerhetoseg: 'Panasz elérhetősége'
+  };
+  var texts = {};
+  var current = 'aszf';
+  var STORE = 'jjg_adatok';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function vars(t) { var m = t.match(/\{\{\s*([a-z0-9_]+)\s*\}\}/gi) || []; return m.map(function (x) { return x.replace(/[{}\s]/g, ''); }); }
+  function data() { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; } }
+  function fill(t, d) { return t.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/gi, function (_, k) { return d[k] ? esc(d[k]) : '<mark>[' + esc(LABELS[k] || k) + ']</mark>'; }); }
+  function inline(s) { return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function md(src) {
+    var out = [], list = null;
+    src.split('\n').forEach(function (line) {
+      var m;
+      if ((m = line.match(/^(-|\d+\.)\s+(.*)/))) { var tag = m[1] === '-' ? 'ul' : 'ol'; if (list !== tag) { if (list) out.push('</' + list + '>'); out.push('<' + tag + '>'); list = tag; } out.push('<li>' + inline(m[2]) + '</li>'); return; }
+      if (list) { out.push('</' + list + '>'); list = null; }
+      if ((m = line.match(/^(#{1,3})\s+(.*)/))) out.push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>');
+      else if ((m = line.match(/^>\s?(.*)/))) out.push('<blockquote>' + inline(m[1]) + '</blockquote>');
+      else if (line.trim()) out.push('<p>' + inline(line) + '</p>');
+    });
+    if (list) out.push('</' + list + '>');
+    return out.join('\n');
+  }
+  function buildForm() {
+    var all = [];
+    Object.keys(texts).forEach(function (k) { vars(texts[k]).forEach(function (v) { if (all.indexOf(v) < 0) all.push(v); }); });
+    var d = data(), f = document.getElementById('form');
+    f.innerHTML = all.map(function (v) { return '<label>' + esc(LABELS[v] || v) + '<input name="' + v + '" value="' + esc(d[v] || '') + '"></label>'; }).join('');
+    f.addEventListener('input', function (e) { var dd = data(); dd[e.target.name] = e.target.value; localStorage.setItem(STORE, JSON.stringify(dd)); render(); });
+  }
+  function render() {
+    var t = texts[current] || '';
+    document.getElementById('preview').innerHTML = md(fill(t, data()));
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.id === current); });
+  }
+  function download() {
+    var doc = DOCS.filter(function (x) { return x.id === current; })[0];
+    var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' + esc(doc.title) + '</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:2em auto;padding:0 1em;line-height:1.55}</style></head><body>' + document.getElementById('preview').innerHTML + '</body></html>';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = doc.id + '.html'; a.click();
+  }
+  function init() {
+    var tabs = document.getElementById('tabs');
+    tabs.innerHTML = DOCS.map(function (d) { return '<button type="button" data-id="' + d.id + '">' + esc(d.title) + '</button>'; }).join('');
+    tabs.addEventListener('click', function (e) { if (e.target.dataset.id) { current = e.target.dataset.id; render(); } });
+    document.getElementById('dl').addEventListener('click', download);
+    document.getElementById('pdf').addEventListener('click', function () { window.print(); });
+    Promise.all(DOCS.map(function (d) { return fetch(BASE + d.id + '.md').then(function (r) { return r.text(); }).then(function (t) { texts[d.id] = t; }); }))
+      .then(function () { buildForm(); render(); })
+      .catch(function () { document.getElementById('preview').textContent = 'A sablonok betöltése nem sikerült.'; });
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();
