@@ -83,10 +83,12 @@
     document.getElementById('pdf').addEventListener('click', function () { window.print(); });
     var eb = document.createElement('button'); eb.type = 'button'; eb.id = 'embed'; eb.textContent = 'Beágyazható link másolása';
     document.getElementById('pdf').insertAdjacentElement('afterend', eb);
+    var st = document.createElement('span'); st.className = 'sr-status'; st.setAttribute('role', 'status'); st.setAttribute('aria-live', 'polite'); st.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+    eb.insertAdjacentElement('afterend', st);
     eb.addEventListener('click', function () {
       var h = btoa(unescape(encodeURIComponent(JSON.stringify(data())))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       var url = new URL('embed.html?doc=' + current, location.href).href + '#' + h;
-      var done = function () { eb.textContent = 'Link kimásolva ✓'; setTimeout(function () { eb.textContent = 'Beágyazható link másolása'; }, 2000); };
+      var done = function () { st.textContent = 'A beágyazható link a vágólapra került.'; setTimeout(function () { st.textContent = ''; }, 3000); eb.textContent = 'Link kimásolva ✓'; setTimeout(function () { eb.textContent = 'Beágyazható link másolása'; }, 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Beágyazható link:', url); });
       else window.prompt('Beágyazható link:', url);
     });
