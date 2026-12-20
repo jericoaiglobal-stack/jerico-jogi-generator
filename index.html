@@ -13,16 +13,23 @@ button{border:0;border-radius:8px;padding:8px 12px;background:#e4e2dc;cursor:poi
 button.on,.act{background:#0f1b2d;color:#fff}
 #preview{background:#fff;border-radius:12px;padding:24px 32px;line-height:1.55}
 mark{background:#fff3b0}blockquote{border-left:4px solid #c9a227;margin:0;padding:6px 12px;background:#fbf7e9}
-.note{font-size:12px;color:#666;margin-top:8px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#0f1b2d;padding:8px 12px;z-index:9}.skip:focus{left:8px}
+:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.note{font-size:12px;color:#555;margin-top:8px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr}#form{max-height:none}}
-@media print{header,#form,#tabs,.bar,.note{display:none}.wrap{display:block;padding:0}#preview{padding:0}h1,h2{break-after:avoid}li,p{break-inside:avoid}}
+@media print{.skip,header,#form,#tabs,.bar,.skip{position:absolute;left:-999px;top:0;background:#fff;color:#0f1b2d;padding:8px 12px;z-index:9}.skip:focus{left:8px}
+:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.note{display:none}.wrap{display:block;padding:0}#preview{padding:0}h1,h2{break-after:avoid}li,p{break-inside:avoid}}
 </style></head><body>
+<a href="#preview" class="skip">Ugrás az előnézetre</a>
 <header><h1>Jerico Jogi Generátor</h1><p>ÁSZF, adatkezelési, süti- és elállási tájékoztató, impresszum webshopoknak – demó</p></header>
 <div class="wrap">
-<form id="form" onsubmit="return false"></form>
-<main><div id="tabs"></div>
+<form id="form" aria-label="Webshop adatai" onsubmit="return false"></form>
+<main><div id="tabs" role="tablist" aria-label="Dokumentumok"></div>
 <div class="bar" style="margin-bottom:10px;display:flex;gap:6px"><button type="button" class="act" id="dl">HTML letöltése</button><button type="button" class="act" id="pdf">PDF (nyomtatás)</button></div>
-<div id="preview">Betöltés…</div>
+<div id="preview" tabindex="-1" aria-live="polite" aria-label="Dokumentum előnézet">Betöltés…</div>
 <p class="note">A dokumentumok sablonok, nem minősülnek jogi tanácsadásnak. Nyilvános közzététel csak ügyvédi jóváhagyás után. Az adatok csak ebben a böngészőben tárolódnak.</p>
 </main></div>
 <script src="app.js"></script>
