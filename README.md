@@ -34,3 +34,7 @@ Eladható jogidokumentum-generátor magyar webshopoknak: ÁSZF, adatkezelési t�
 ## Ügyvédi ellenőrzés
 
 A sablonok élesítése előtti ügyvédi ellenőrzőlista: [LAWYER_REVIEW.md](LAWYER_REVIEW.md). Dokumentum nyilvánosan csak `lawyer_approved` után jelenhet meg.
+
+## Telepítés
+
+Lásd: [DEPLOY.md](DEPLOY.md)
