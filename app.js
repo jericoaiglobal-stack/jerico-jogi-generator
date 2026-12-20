@@ -63,6 +63,9 @@
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     a.download = doc.id + '.html'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    var st = document.querySelector('.sr-status'); if (st) { st.textContent = doc.title + ' let\u00f6ltve (HTML).'; setTimeout(function () { st.textContent = ''; }, 3000); }
+    var b = document.getElementById('dl'), t = b.textContent; b.textContent = 'Let\u00f6ltve \u2713'; setTimeout(function () { b.textContent = t; }, 2000);
   }
   function init() {
     var tabs = document.getElementById('tabs');
