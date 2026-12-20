@@ -59,7 +59,7 @@
   }
   function download() {
     var doc = DOCS.filter(function (x) { return x.id === current; })[0];
-    var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' + esc(doc.title) + '</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:2em auto;padding:0 1em;line-height:1.55}</style></head><body>' + document.getElementById('preview').innerHTML + '</body></html>';
+    var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' + esc(doc.title) + '</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:2em auto;padding:0 1em;line-height:1.55}h1,h2,h3{break-after:avoid;page-break-after:avoid}p,li,table,tr,footer{break-inside:avoid;page-break-inside:avoid}@media print{body{margin:0;max-width:none}}</style></head><body>' + document.getElementById('preview').innerHTML + '</body></html>';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     a.download = doc.id + '.html'; a.click();
