@@ -17,10 +17,12 @@
     }).join('').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
   var doc = new URLSearchParams(location.search).get('doc');
-  if (!DOCS[doc]) { out.textContent = 'Ismeretlen dokumentum.'; return; }
+  function done() { out.setAttribute('aria-busy', 'false'); }
+  if (!DOCS[doc]) { out.textContent = 'Ismeretlen dokumentum.'; done(); return; }
   var data = decode(location.hash.slice(1));
   fetch(RAW + doc + '.md').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
     t = esc(t).replace(/\{\{\s*([\w.]+)\s*\}\}/g, function (_, k) { return data[k] != null && data[k] !== '' ? esc(data[k]) : '[' + k + ']'; });
     out.innerHTML = md(t) + '<p class="note">Sablon alapú dokumentum, nem minősül jogi tanácsadásnak. Közzététel előtt ügyvédi ellenőrzés szükséges.</p>';
-  }).catch(function () { out.textContent = 'A dokumentum nem tölthető be.'; });
+    done();
+  }).catch(function () { out.textContent = 'A dokumentum nem tölthető be.'; done(); });
 })();
