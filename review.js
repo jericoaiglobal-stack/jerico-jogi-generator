@@ -25,7 +25,12 @@
     e.preventDefault();
     if (!rating) { say('Kérjük, válasszon 1–5 csillagot.', 'err'); return; }
     var btn = document.getElementById('send'); btn.disabled = true;
-    var res = await sb.rpc('submit_review', { p_token: token, p_rating: rating, p_body: document.getElementById('body').value.slice(0, 2000) });
+    btn.setAttribute('aria-busy', 'true'); say('Küldés folyamatban…', '');
+    var res;
+    try { res = await sb.rpc('submit_review', { p_token: token, p_rating: rating, p_body: document.getElementById('body').value.slice(0, 2000) }); }
+    catch (err) { res = { error: { message: 'network' } }; }
+    finally { btn.removeAttribute('aria-busy'); }
+    if (res.error && res.error.message === 'network') { btn.disabled = false; say('Nincs kapcsolat a szerverrel. Ellenőrizze az internetet, és próbálja újra.', 'err'); return; }
     if (res.error) {
       btn.disabled = false;
       say(/invalid_or_used_token/.test(res.error.message) ? 'Ez a link már fel lett használva vagy lejárt.' : 'Hiba történt, próbálja újra.', 'err');
