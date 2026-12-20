@@ -55,7 +55,7 @@
   function render() {
     var t = texts[current] || '';
     document.getElementById('preview').innerHTML = md(fill(t, data())) + '<footer class="docver" style="margin-top:2em;font-size:.8em;color:#666;border-top:1px solid #ddd;padding-top:.5em">Sablonverzió: ' + TPL_VERSION + ' · Generálva: ' + new Date().toLocaleDateString('hu-HU') + ' · Sablon, nem jogi tanácsadás; közzététel előtt ügyvédi jóváhagyás szükséges.</footer>';
-    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.id === current); });
+    document.querySelectorAll('#tabs button').forEach(function (b) { var on = b.dataset.id === current; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
   }
   function download() {
     var doc = DOCS.filter(function (x) { return x.id === current; })[0];
@@ -66,7 +66,18 @@
   }
   function init() {
     var tabs = document.getElementById('tabs');
-    tabs.innerHTML = DOCS.map(function (d) { return '<button type="button" data-id="' + d.id + '">' + esc(d.title) + '</button>'; }).join('');
+    tabs.innerHTML = DOCS.map(function (d) { return '<button type="button" role="tab" data-id="' + d.id + '">' + esc(d.title) + '</button>'; }).join('');
+    tabs.setAttribute('role', 'tablist');
+    tabs.addEventListener('keydown', function (e) {
+      var keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'h', End: 'e' };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      var i = DOCS.findIndex(function (d) { return d.id === current; });
+      var k = keys[e.key];
+      i = k === 'h' ? 0 : k === 'e' ? DOCS.length - 1 : (i + k + DOCS.length) % DOCS.length;
+      current = DOCS[i].id; render();
+      var b = tabs.querySelector('[data-id="' + current + '"]'); if (b) b.focus();
+    });
     tabs.addEventListener('click', function (e) { if (e.target.dataset.id) { current = e.target.dataset.id; render(); } });
     document.getElementById('dl').addEventListener('click', download);
     document.getElementById('pdf').addEventListener('click', function () { window.print(); });
