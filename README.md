@@ -30,3 +30,7 @@ Eladható jogidokumentum-generátor magyar webshopoknak: ÁSZF, adatkezelési t�
 - Dokumentum csak hitelesített boltnál és ügyvéd által jóváhagyott sablonból nyilvános.
 - Vélemény csak érvényes, fel nem használt, nem lejárt tokennel küldhető be (`submit_review` RPC).
 - Sablon jóváhagyása és bolt hitelesítése csak szerveroldalon (service role).
+
+## Ügyvédi ellenőrzés
+
+A sablonok élesítése előtti ügyvédi ellenőrzőlista: [LAWYER_REVIEW.md](LAWYER_REVIEW.md). Dokumentum nyilvánosan csak `lawyer_approved` után jelenhet meg.
