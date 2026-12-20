@@ -22,10 +22,15 @@
   document.getElementById('mk').onclick=async function(){
     var shop=document.getElementById('tshop').value,oref=document.getElementById('oref').value.trim();
     if(!shop||!oref){msg.textContent='Válassz boltot és adj meg rendelésszámot.';return;}
+    var mk=document.getElementById('mk');mk.disabled=true;
     var q=await sb.from('review_tokens').insert({shop_id:shop,order_ref:oref}).select('token').single();
+    mk.disabled=false;
     if(q.error){msg.textContent='Hiba: '+q.error.message;return;}
     var link=location.href.replace(/admin\.html.*$/,'')+'review.html?t='+q.data.token;
-    document.getElementById('tlink').innerHTML='<a href="'+esc(link)+'">'+esc(link)+'</a>';
+    var tl=document.getElementById('tlink');
+    tl.innerHTML='<a href="'+esc(link)+'">'+esc(link)+'</a> <button type="button" id="cp">Link másolása</button>';
+    document.getElementById('cp').onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){msg.textContent='Link a vágólapra másolva.';},function(){msg.textContent='A másolás nem sikerült, jelöld ki kézzel.';});}else{msg.textContent='Jelöld ki a linket kézzel.';}};
   };
+  document.getElementById('oref').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('mk').click();}});
   load();
 })();
