@@ -66,7 +66,7 @@
   }
   function init() {
     var tabs = document.getElementById('tabs');
-    tabs.innerHTML = DOCS.map(function (d) { return '<button type="button" role="tab" data-id="' + d.id + '">' + esc(d.title) + '</button>'; }).join('');
+    tabs.innerHTML = DOCS.map(function (d) { return '<button type="button" role="tab" aria-controls="preview" data-id="' + d.id + '">' + esc(d.title) + '</button>'; }).join('');
     tabs.setAttribute('role', 'tablist');
     tabs.addEventListener('keydown', function (e) {
       var keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'h', End: 'e' };
