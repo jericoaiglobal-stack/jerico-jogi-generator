@@ -79,6 +79,12 @@
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Beágyazható link:', url); });
       else window.prompt('Beágyazható link:', url);
     });
+    var rb = document.createElement('button'); rb.type = 'button'; rb.id = 'reset'; rb.textContent = 'Űrlap törlése';
+    eb.insertAdjacentElement('afterend', rb);
+    rb.addEventListener('click', function () {
+      if (!window.confirm('Biztosan törlöd az összes beírt adatot?')) return;
+      localStorage.removeItem(STORE); document.querySelectorAll('#form input').forEach(function (i) { i.value = ''; i.style.borderColor = ''; i.removeAttribute('aria-invalid'); i.title = ''; }); render();
+    });
     Promise.all(DOCS.map(function (d) { return fetch(BASE + d.id + '.md').then(function (r) { return r.text(); }).then(function (t) { texts[d.id] = t; }); }))
       .then(function () { buildForm(); render(); })
       .catch(function () { document.getElementById('preview').textContent = 'A sablonok betöltése nem sikerült.'; });
