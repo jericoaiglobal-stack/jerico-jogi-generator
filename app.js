@@ -42,7 +42,14 @@
     Object.keys(texts).forEach(function (k) { vars(texts[k]).forEach(function (v) { if (all.indexOf(v) < 0) all.push(v); }); });
     var d = data(), f = document.getElementById('form');
     f.innerHTML = all.map(function (v) { return '<label>' + esc(LABELS[v] || v) + '<input name="' + v + '" value="' + esc(d[v] || '') + '"></label>'; }).join('');
-    f.addEventListener('input', function (e) { var dd = data(); dd[e.target.name] = e.target.value; localStorage.setItem(STORE, JSON.stringify(dd)); render(); });
+    function check(el) { var n = el.name, v = el.value.trim(), ok = true, msg = '';
+    if (!v) { ok = false; msg = 'Kötelező mező'; }
+    else if (/mail/i.test(n) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { ok = false; msg = 'Érvénytelen e-mail-cím'; }
+    else if (/adoszam|tax/i.test(n) && !/^\d{8}-\d-\d{2}$/.test(v)) { ok = false; msg = 'Formátum: 12345678-1-23'; }
+    else if (/telefon|phone/i.test(n) && !/^\+?[\d\s\-\/()]{7,}$/.test(v)) { ok = false; msg = 'Érvénytelen telefonszám'; }
+    el.style.borderColor = ok ? '' : '#c0392b'; el.title = msg; el.setAttribute('aria-invalid', ok ? 'false' : 'true'); return ok; }
+    f.addEventListener('blur', function (e) { if (e.target.name) check(e.target); }, true);
+    f.addEventListener('input', function (e) { check(e.target); var dd = data(); dd[e.target.name] = e.target.value; localStorage.setItem(STORE, JSON.stringify(dd)); render(); });
   }
   function render() {
     var t = texts[current] || '';
