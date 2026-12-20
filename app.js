@@ -1,4 +1,5 @@
 (function () {
+  var TPL_VERSION = 'hu-2026.12-v1';
   'use strict';
   var BASE = 'https://raw.githubusercontent.com/jericoaiglobal-stack/jerico-jogi-generator/main/templates/hu/';
   var DOCS = [
@@ -53,7 +54,7 @@
   }
   function render() {
     var t = texts[current] || '';
-    document.getElementById('preview').innerHTML = md(fill(t, data()));
+    document.getElementById('preview').innerHTML = md(fill(t, data())) + '<footer class="docver" style="margin-top:2em;font-size:.8em;color:#666;border-top:1px solid #ddd;padding-top:.5em">Sablonverzió: ' + TPL_VERSION + ' · Generálva: ' + new Date().toLocaleDateString('hu-HU') + ' · Sablon, nem jogi tanácsadás; közzététel előtt ügyvédi jóváhagyás szükséges.</footer>';
     document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.id === current); });
   }
   function download() {
