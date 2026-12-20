@@ -11,11 +11,13 @@
     (function (n) {
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = '★'; b.setAttribute('aria-label', n + ' csillag');
+      b.setAttribute('aria-pressed', 'false');
       b.onclick = function () { rating = n; paint(); };
+      b.onkeydown = function (e) { var k = e.key, t = null; if (k === 'ArrowRight' || k === 'ArrowUp') t = Math.min(5, n + 1); else if (k === 'ArrowLeft' || k === 'ArrowDown') t = Math.max(1, n - 1); else if (k === 'Home') t = 1; else if (k === 'End') t = 5; if (t) { e.preventDefault(); rating = t; paint(); starsEl.children[t - 1].focus(); } };
       starsEl.appendChild(b);
     })(i);
   }
-  function paint() { Array.prototype.forEach.call(starsEl.children, function (b, i) { b.className = i < rating ? 'on' : ''; }); }
+  function paint() { Array.prototype.forEach.call(starsEl.children, function (b, i) { b.className = i < rating ? 'on' : ''; b.setAttribute('aria-pressed', i + 1 === rating ? 'true' : 'false'); }); }
   var cfg = window.JG_CONFIG || {};
   if (!cfg.SUPABASE_ANON_KEY || !window.supabase) { say('A véleménybeküldés még nincs bekapcsolva.', 'err'); document.getElementById('send').disabled = true; return; }
   var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
