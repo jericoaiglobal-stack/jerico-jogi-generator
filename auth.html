@@ -1,10 +1,10 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Belépés – Jerico Jogi Generátor</title>
-<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#18181b}input,select,button{font:inherit;padding:8px;margin:4px 0;width:100%;box-sizing:border-box}button{background:#1e3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer}.err{color:#b91c1c}.ok{color:#166534}</style></head>
-<body><h1>Jerico Jogi Generátor</h1><p><a href="index.html">← Generátor</a></p>
-<section id="login"><h2>Belépés</h2><form id="loginForm"><input id="email" type="email" required placeholder="E-mail cím"><button>Belépő link küldése</button></form></section>
-<section id="app" hidden><p>Bejelentkezve: <b id="who"></b> <button id="logout" style="width:auto">Kilépés</button></p>
-<h2>Boltjaim</h2><ul id="shops"></ul>
-<h3>Új bolt</h3><form id="shopForm"><input id="shopName" required placeholder="Webshop neve"><select id="plan"><option value="classic">Classic</option><option value="elite">Elite</option><option value="global">Global</option></select><button>Létrehozás</button></form></section>
-<p id="msg"></p>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#18181b}input,select,button{font:inherit;padding:8px;margin:4px 0;width:100%;box-sizing:border-box}label{display:block;margin-top:8px;font-weight:600}button{background:#1e3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer}.err{color:#b91c1c}.ok{color:#166534}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px}:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head>
+<body><a class="skip" href="#main">Ugrás a tartalomra</a><main id="main"><h1>Jerico Jogi Generátor</h1><p><a href="index.html">← Generátor</a></p>
+<section id="login" aria-labelledby="h-login"><h2 id="h-login">Belépés</h2><form id="loginForm"><label for="email">E-mail cím</label><input id="email" type="email" required autocomplete="email" placeholder="E-mail cím"><button>Belépő link küldése</button></form></section>
+<section id="app" hidden aria-labelledby="h-shops"><p>Bejelentkezve: <b id="who"></b> <button id="logout" style="width:auto">Kilépés</button></p>
+<h2 id="h-shops">Boltjaim</h2><ul id="shops"></ul>
+<h3>Új bolt</h3><form id="shopForm"><label for="shopName">Webshop neve</label><input id="shopName" required placeholder="Webshop neve"><label for="plan">Csomag</label><select id="plan"><option value="classic">Classic</option><option value="elite">Elite</option><option value="global">Global</option></select><button>Létrehozás</button></form></section>
+<p id="msg" role="status" aria-live="polite"></p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="auth.js"></script><script src="nav.js" defer></script></body></html>
