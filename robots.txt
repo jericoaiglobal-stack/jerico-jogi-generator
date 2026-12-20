@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /auth.html
+Allow: /
+Sitemap: https://jericoaiglobal-stack.github.io/jerico-jogi-generator/sitemap.xml
