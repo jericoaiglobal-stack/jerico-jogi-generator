@@ -18,11 +18,11 @@
   }
   var doc = new URLSearchParams(location.search).get('doc');
   function done() { out.setAttribute('aria-busy', 'false'); }
-  if (!DOCS[doc]) { out.textContent = 'Ismeretlen dokumentum.'; done(); return; }
+  if (!DOCS[doc]) { out.setAttribute('role', 'alert'); out.textContent = 'Ismeretlen dokumentum. Ellenőrizze a beágyazó linket.'; done(); return; }
   var data = decode(location.hash.slice(1));
-  fetch(RAW + doc + '.md').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+  fetch(RAW + doc + '.md').then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); }).then(function (t) {
     t = esc(t).replace(/\{\{\s*([\w.]+)\s*\}\}/g, function (_, k) { return data[k] != null && data[k] !== '' ? esc(data[k]) : '[' + k + ']'; });
     out.innerHTML = md(t) + '<p class="note">Sablon alapú dokumentum, nem minősül jogi tanácsadásnak. Közzététel előtt ügyvédi ellenőrzés szükséges.</p>';
     done();
-  }).catch(function () { out.textContent = 'A dokumentum nem tölthető be.'; done(); });
+  }).catch(function (e) { out.setAttribute('role', 'alert'); out.textContent = (e && e.message === 'http') ? 'A dokumentum sablonja nem található. Kérjük, próbálja később.' : 'Hálózati hiba: a dokumentum nem tölthető be. Ellenőrizze az internetkapcsolatot, majd frissítse az oldalt.'; done(); });
 })();
