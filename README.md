@@ -16,6 +16,9 @@ Eladható jogidokumentum-generátor magyar webshopoknak: ÁSZF, adatkezelési t�
 | `nav.js` | Közös menü |
 | `templates/hu/*.md` | Magyar sablonok `{{változókkal}}` |
 | `supabase/migrations/0001_init.sql` | Séma + RLS + RPC-k |
+| `404.html` | Hibaoldal (noindex) |
+| `favicon.svg` | Ikon |
+| `robots.txt`, `sitemap.xml` | Keresőmotor-beállítás (review/embed/admin/auth kizárva) |
 
 ## Telepítés
 1. Supabase-projekt: futtasd a `supabase/migrations/0001_init.sql` migrációt.
